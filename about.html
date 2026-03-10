@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — XO Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0e0d0b;
+      --paper: #f2ede6;
+      --concrete: #9e9890;
+      --rust: #b84c1e;
+      --grid: rgba(14,13,11,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    /* ── GRID BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 2rem 3rem;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .wordmark {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.25em;
+      color: var(--ink);
+    }
+
+    .wordmark span { color: var(--rust); }
+
+    nav {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      display: flex;
+      gap: 2.5rem;
+      padding-top: 0.25rem;
+    }
+
+    nav a { color: var(--concrete); text-decoration: none; transition: color 0.2s; }
+    nav a:hover, nav a.active { color: var(--ink); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 5;
+      padding: 4rem 3rem 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .hero-left {
+      padding-right: 3rem;
+      border-right: 1px solid var(--ink);
+      padding-bottom: 4rem;
+    }
+
+    .hero-kicker {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-headline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4.5rem, 10vw, 9rem);
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .hero-headline .x-mark {
+      color: var(--rust);
+      display: inline-block;
+      animation: pulse-x 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-x {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03) rotate(-1deg); }
+    }
+
+    .hero-subhead {
+      margin-top: 2.5rem;
+      font-size: 1.4rem;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--ink);
+      max-width: 460px;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-left: 3rem;
+      padding-bottom: 4rem;
+    }
+
+    .hero-right .big-quote {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.2rem, 2.5vw, 2rem);
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+      color: var(--concrete);
+    }
+
+    .hero-right .big-quote em {
+      color: var(--rust);
+      font-style: normal;
+    }
+
+    /* ── X DIVIDER ── */
+    .x-divider {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 2.5rem 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      color: var(--grid);
+      letter-spacing: 0.5em;
+      border-bottom: 1px solid var(--ink);
+      overflow: hidden;
+    }
+
+    .x-divider::before {
+      content: 'X  X  X  X  X  X  X  X  X  X  X  X';
+      display: block;
+      animation: scroll-x 20s linear infinite;
+      white-space: nowrap;
+      color: rgba(14,13,11,0.06);
+      font-size: 6rem;
+    }
+
+    @keyframes scroll-x {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── MAIN TWO-COLUMN ── */
+    .content-grid {
+      position: relative;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .sidebar {
+      border-right: 1px solid var(--ink);
+      padding: 3rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .sidebar-block-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 0.75rem;
+    }
+
+    .sidebar-block-value {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    .sidebar-block-value strong {
+      font-weight: 600;
+      display: block;
+      font-size: 1rem;
+    }
+
+    .license-stamp {
+      display: inline-block;
+      border: 1.5px solid var(--rust);
+      color: var(--rust);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .main-content {
+      padding: 4rem 4rem 4rem 4rem;
+    }
+
+    /* ── PHILOSOPHY BLOCKS ── */
+    .philosophy-intro {
+      font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+      font-weight: 300;
+      line-height: 1.55;
+      margin-bottom: 3.5rem;
+      border-left: 3px solid var(--rust);
+      padding-left: 1.5rem;
+    }
+
+    .tenet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .tenet {
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      gap: 1rem;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid rgba(14,13,11,0.12);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .tenet.visible { opacity: 1; transform: translateY(0); }
+
+    .tenet-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--rust);
+      padding-top: 0.3rem;
+    }
+
+    .tenet-text {
+      font-size: 1.15rem;
+      font-weight: 300;
+      line-height: 1.65;
+    }
+
+    .tenet-text strong {
+      font-weight: 600;
+      font-style: italic;
+    }
+
+    /* ── MANIFESTO CLOSER ── */
+    .manifesto-closer {
+      position: relative;
+      z-index: 5;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 5rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      overflow: hidden;
+    }
+
+    .manifesto-closer::before {
+      content: 'X';
+      position: absolute;
+      right: -4rem;
+      top: -4rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28rem;
+      color: rgba(255,255,255,0.03);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .closer-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .closer-kicker {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 1.5rem;
+    }
+
+    .closer-statement {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1.0;
+      letter-spacing: 0.02em;
+    }
+
+    .closer-statement .highlight { color: var(--rust); }
+
+    .closer-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .signoff {
+      font-size: 1.05rem;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.7;
+      color: rgba(242,237,230,0.75);
+    }
+
+    .signoff-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      letter-spacing: 0.1em;
+      color: var(--paper);
+      margin-top: 1rem;
+      line-height: 1;
+    }
+
+    .signoff-name span { color: var(--rust); }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      border-top: 1px solid rgba(14,13,11,0.2);
+    }
+
+    footer .f-left {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--concrete);
+    }
+
+    footer .f-right {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--concrete);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      header { padding: 1.5rem; flex-direction: column; gap: 1rem; }
+      .hero { grid-template-columns: 1fr; padding: 2.5rem 1.5rem 0; }
+      .hero-left { border-right: none; border-bottom: 1px solid var(--ink); padding-right: 0; padding-bottom: 2.5rem; }
+      .hero-right { padding-left: 0; padding-top: 2.5rem; }
+      .content-grid { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--ink); padding: 2rem 1.5rem; flex-direction: row; flex-wrap: wrap; gap: 2rem; }
+      .main-content { padding: 2.5rem 1.5rem; }
+      .manifesto-closer { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.5rem; }
+      footer { padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="wordmark"><span>X</span>O ARCHITECTURE</div>
+    <nav>
+      <a href="#">Work</a>
+      <a href="#" class="active">About</a>
+      <a href="#">Process</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-kicker">About the practice</p>
+      <h1 class="hero-headline">
+        <span class="x-mark">X</span>TRA<br>
+        ORDI<br>
+        NARY<br>
+        IS THE<br>
+        POINT.
+      </h1>
+      <p class="hero-subhead">
+        An architecture practice built on a single provocation: what if great buildings were simply expected?
+      </p>
+    </div>
+    <div class="hero-right">
+      <p class="big-quote">
+        ARCHITECTURE SHOULD BE<br>
+        <em>NOTICED.</em><br>
+        APPRECIATED.<br>
+        <em>LOVED.</em><br>
+        NOT JUST OCCUPIED.
+      </p>
+    </div>
+  </section>
+
+  <!-- SCROLLING X DIVIDER -->
+  <div class="x-divider" aria-hidden="true"></div>
+
+  <!-- MAIN CONTENT -->
+  <div class="content-grid">
+
+    <aside class="sidebar">
+
+      <div>
+        <p class="sidebar-block-label">Education</p>
+        <div class="sidebar-block-value">
+          <strong>A.A.</strong>
+          Blinn College
+        </div>
+        <div class="sidebar-block-value" style="margin-top:1rem">
+          <strong>B. Environmental Design</strong>
+          Texas A&amp;M University<br>
+          <em>Cum Laude</em>
+        </div>
+        <div class="sidebar-block-value" style="margin-top:1rem">
+          <strong>M. Architecture</strong>
+          Taliesin School of Architecture<br>
+          Scottsdale, Arizona
+        </div>
+      </div>
+
+      <div>
+        <p class="sidebar-block-label">Licensure</p>
+        <div class="sidebar-block-value">
+          Registered Architect
+        </div>
+        <div class="license-stamp">Licensed 01.05.2024</div>
+      </div>
+
+      <div>
+        <p class="sidebar-block-label">Disposition</p>
+        <div class="sidebar-block-value">
+          Collaborative.<br>Vulnerable.<br>Uncompromising.
+        </div>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+
+      <p class="philosophy-intro">
+        This practice exists as an argument. A proof. That the gap between the architecture we have and the architecture we deserve is not one of budget, or technology, or time — it is one of <em>will</em> and <em>examples worth striving for.</em>
+      </p>
+
+      <div class="tenet-list">
+
+        <div class="tenet">
+          <span class="tenet-num">01</span>
+          <p class="tenet-text">The current default — cheap and unobtrusive — is not a perspective. It is an <strong>absence of one.</strong> Every building in town that disappears into its block is not neutral. It is a vote against the city it occupies.</p>
+        </div>
+
+        <div class="tenet">
+          <span class="tenet-num">02</span>
+          <p class="tenet-text">The <strong>emotional experience of inhabiting a space</strong> deserves equal weight alongside cost and energy efficiency. Not as a luxury addendum. As a fundamental requirement of the brief.</p>
+        </div>
+
+        <div class="tenet">
+          <span class="tenet-num">03</span>
+          <p class="tenet-text">Architecture should be <strong>emotionally satisfying, intellectually stimulating,</strong> and functionally uncompromising — simultaneously, without apology, at every budget level.</p>
+        </div>
+
+        <div class="tenet">
+          <span class="tenet-num">04</span>
+          <p class="tenet-text">Place matters. Detail matters. A building should be <strong>deeply rooted in where it stands</strong> — in its climate, its culture, its specific piece of ground — not a catalog object dropped from somewhere else.</p>
+        </div>
+
+        <div class="tenet">
+          <span class="tenet-num">05</span>
+          <p class="tenet-text">The best work comes from <strong>vulnerable and intense collaboration</strong> — between architect, contractor, and client. Not managed distance. Genuine creative partnership, where all parties do more than expected because the outcome demands it.</p>
+        </div>
+
+        <div class="tenet">
+          <span class="tenet-num">06</span>
+          <p class="tenet-text">Architecture does not only serve the top one percent. Constraints are not the enemy of ambition. <strong>Working within limits, with people committed to making something work,</strong> produces collaborative creations that arrive from unexpected places.</p>
+        </div>
+
+        <div class="tenet">
+          <span class="tenet-num">07</span>
+          <p class="tenet-text">The best architects in history have always had a perspective. A point of view that disrupts — that swings into a solar system like an <strong>exoplanet</strong> and changes everything around it.</p>
+        </div>
+
+        <div class="tenet">
+          <span class="tenet-num">08</span>
+          <p class="tenet-text">Architecture should be a <strong>joyful expression of what it means to be human.</strong> Not a demonstration of engineering. Not a monument to economy. A shelter for the full complexity of being alive.</p>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- MANIFESTO CLOSER -->
+  <section class="manifesto-closer">
+    <div class="closer-left">
+      <p class="closer-kicker">The thesis, plainly stated</p>
+      <p class="closer-statement">
+        <span class="highlight">EXTRAORDINARY</span><br>
+        SHOULD BE<br>
+        <span class="highlight">ORDINARY.</span>
+      </p>
+    </div>
+    <div class="closer-right">
+      <p class="signoff">
+        The only thing standing between the current status quo and a better overall level of architecture is examples worth striving for. This practice intends to be one of them.
+      </p>
+      <div>
+        <p class="signoff-name">YOURS TRUTHFULLY,</p>
+        <p class="signoff-name"><span>XO</span>XO,</p>
+        <p class="signoff-name">ARCHITECTURE.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="f-left">XO Architecture — Est. 2024</span>
+    <span class="f-right">Tyler, Texas</span>
+  </footer>
+
+  <script>
+    // Staggered scroll reveal for tenets
+    const tenets = document.querySelectorAll('.tenet');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, 80 * Array.from(tenets).indexOf(entry.target));
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    tenets.forEach(t => observer.observe(t));
+  </script>
+
+</body>
+</html>
